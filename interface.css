@@ -774,3 +774,22 @@ button.meet-card:hover .round-arrow { color:var(--forest); background:white; }
 .programme-name { font-size:13px; font-weight:500; }
 .programme-rider select { font-size:13px; border-color:var(--line); background:white; }
 .programme-replace { font-size:12px; }
+
+/* Coordonnées des familles */
+.signup-fields { display:grid; gap:16px; }
+.signup-field { display:grid; gap:2px; }
+.signup-field > span { color:var(--muted); font-size:11px; font-weight:600; }
+.signup-fields .signup-input { padding:9px 2px; font-size:18px; }
+.contact-town { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:14px; }
+.contact-help { margin-top:-10px; }
+.student-sheet-contact .student-sheet-info-grid strong { overflow:visible; overflow-wrap:anywhere; }
+@media (max-width:760px) { .student-sheet-contact .student-sheet-info-grid > div { grid-column:1 / -1; min-height:0; } }
+.student-sheet-contact a { color:var(--forest-2); text-decoration:underline; text-decoration-color:#b7cae1; text-underline-offset:3px; }
+.contact-parents { margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
+.contact-parents > small { display:block; color:var(--color-text-muted); font-size:10px; }
+.contact-parents ul { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:14px; }
+.contact-parents li { display:grid; gap:5px; }
+.contact-parents li strong { font-size:13px; font-weight:500; }
+.contact-parents li span { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13px; overflow-wrap:anywhere; }
+.contact-parents em { color:var(--color-text-muted); font-style:normal; }
+.contact-parents p { margin:10px 0 0; color:var(--color-text-muted); font-size:13px; }

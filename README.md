@@ -11,6 +11,7 @@ L'interface est conçue en priorité pour téléphone et peut être installée c
 - profils coach préremplis : Valentine, Patrice, Antoine et Bertrand ;
 - un compte administrateur unique « Admin » (contact@academiedelaveau.com) ;
 - inscription élève guidée, une question par écran ;
+- coordonnées des familles : téléphone et adresse de l’élève, téléphone de chaque parent, demandés à l’inscription puis à la connexion des comptes déjà créés, et affichés à l’équipe sur la fiche élève ;
 - visite interactive à la première utilisation ;
 - suivi simplifié des absences ;
 - suivi simplifié des retards ;
