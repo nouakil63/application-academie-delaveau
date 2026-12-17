@@ -17,7 +17,8 @@ sur les concours et les documents conservent leurs implémentations.
   rubriques et « Plus » sur mobile. Chaque rôle conserve ses espaces autorisés.
 - Effectif : registre commun à l’administration et aux coachs, recherche par
   nom ou cheval, filtres existants conservés. La fiche sépare le profil sportif,
-  les compteurs et la chronologie.
+  les compteurs et la chronologie. Elle s’ouvre sur les coordonnées de la famille :
+  chaque numéro et chaque e-mail se touche pour appeler ou écrire.
 - Concours : photographie de couverture, agenda et programme par jour et par épreuve, que l’équipe peut coller depuis un message (`/design/preview.html?multi`).
 - Réception : informations entrantes et historique organisés en deux colonnes
   sur ordinateur. Bulletins présentés sous forme de fiches document.

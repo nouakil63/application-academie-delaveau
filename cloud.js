@@ -46,10 +46,10 @@ export async function linkParentWithCode(familyCode){
   return data;
 }
 
-export async function signUpParent(email,password,fullName,familyCode=""){
+export async function signUpParent(email,password,fullName,familyCode="",phone=""){
   if(!supabase)throw new Error("Supabase n’est pas configuré");
   const code=(familyCode||"").trim();
-  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,role:"parent"}}});
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,role:"parent",phone}}});
   if(error)throw error;
   return {...data,requiresSignIn:!data.session,pendingFamilyCode:code};
 }
@@ -81,7 +81,38 @@ export async function loadCloudData() {
     const {data}=await supabase.storage.from("student-photos").createSignedUrl(student.photo_path,3600);
     student.photo_url=data?.signedUrl||null;
   }));
-  return { students:studentsResult.data, absences:absencesResult.data, delays:delaysResult.data, monthly:monthlyResult.data,notifications:notificationsResult.data,reportCards:reportCardsResult.data,...await loadEvents() };
+  const [events,contacts]=await Promise.all([loadEvents(),loadStaffContacts()]);
+  return { students:studentsResult.data, absences:absencesResult.data, delays:delaysResult.data, monthly:monthlyResult.data,notifications:notificationsResult.data,reportCards:reportCardsResult.data,...events,contacts };
+}
+
+// E-mails et parents rattachés, réservés à l'équipe (la base ne renvoie rien aux autres comptes).
+// Chargés à part : si la migration n'est pas encore passée, le reste de l'appli fonctionne.
+async function loadStaffContacts(){
+  try{
+    const {data,error}=await supabase.rpc("student_contacts");
+    if(error)throw error;
+    return data||[];
+  }catch(error){
+    console.warn("Coordonnées indisponibles",error);
+    return null;
+  }
+}
+
+// L'élève enregistre ses propres coordonnées sur sa fiche.
+export async function saveStudentContact({phone,address,postalCode,city}){
+  if(!supabase)throw new Error("Supabase n’est pas configuré");
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session)throw new Error("Session expirée : reconnectez-vous");
+  const {data,error}=await supabase.from("students").update({phone,address,postal_code:postalCode,city}).eq("user_id",session.user.id).select("id");
+  if(error)throw error;
+  if(!data?.length)throw new Error("Fiche élève introuvable");
+}
+
+// Le parent enregistre son propre téléphone.
+export async function saveParentPhone(phone){
+  if(!supabase)throw new Error("Supabase n’est pas configuré");
+  const {error}=await supabase.rpc("update_my_phone",{new_phone:phone});
+  if(error)throw error;
 }
 
 export async function uploadStudentPhoto(userId,file){
